@@ -1,34 +1,33 @@
 /**
  * External dependencies
  */
-const fs = require( 'fs' );
-const path = require( 'path' );
-const CssMinimizerPlugin = require( 'css-minimizer-webpack-plugin' );
-const RemoveEmptyScriptsPlugin = require( 'webpack-remove-empty-scripts' );
+const fs = require('fs');
+const path = require('path');
+const CssMinimizerPlugin = require('css-minimizer-webpack-plugin');
+const RemoveEmptyScriptsPlugin = require('webpack-remove-empty-scripts');
 
 /**
  * WordPress dependencies
  */
-const defaultConfig = require( '@wordpress/scripts/config/webpack.config' );
+const defaultConfig = require('@wordpress/scripts/config/webpack.config');
 
 // Extend the default config.
 const sharedConfig = {
 	...defaultConfig,
 	output: {
-		path: path.resolve( process.cwd(), 'build' ),
+		path: path.resolve(process.cwd(), 'build'),
 		filename: '[name].js',
 		chunkFilename: '[name].js',
 	},
-	plugins: [
-		...defaultConfig.plugins,
-		new RemoveEmptyScriptsPlugin(),
-	],
+	plugins: [...defaultConfig.plugins, new RemoveEmptyScriptsPlugin()],
 	optimization: {
 		...defaultConfig.optimization,
 		splitChunks: {
 			...defaultConfig.optimization.splitChunks,
 		},
-		minimizer: defaultConfig.optimization.minimizer.concat( [ new CssMinimizerPlugin() ] ),
+		minimizer: defaultConfig.optimization.minimizer.concat([
+			new CssMinimizerPlugin(),
+		]),
 	},
 };
 
@@ -37,7 +36,7 @@ const sharedConfig = {
 const styles = {
 	...sharedConfig,
 	output: {
-		path: path.resolve( process.cwd(), 'build' ),
+		path: path.resolve(process.cwd(), 'build'),
 		filename: '[name].js',
 		chunkFilename: '[name].js',
 	},
@@ -45,21 +44,22 @@ const styles = {
 		const entries = {};
 
 		const dir = './assets/src/css';
-		fs.readdirSync( dir ).forEach( ( fileName ) => {
-			const fullPath = `${ dir }/${ fileName }`;
+		fs.readdirSync(dir).forEach((fileName) => {
+			const fullPath = `${dir}/${fileName}`;
 			if (
-				! fs.lstatSync( fullPath ).isDirectory() &&
-				fileName.match( /\.(scss|css)$/ )
+				!fs.lstatSync(fullPath).isDirectory() &&
+				fileName.match(/\.(scss|css)$/)
 			) {
-				entries[ fileName.replace( /\.[^/.]+$/, '' ) ] = fullPath;
+				entries[fileName.replace(/\.[^/.]+$/, '')] = fullPath;
 			}
-		} );
+		});
 
 		return entries;
 	},
 	plugins: [
 		...sharedConfig.plugins.filter(
-			( plugin ) => plugin.constructor.name !== 'DependencyExtractionWebpackPlugin',
+			(plugin) =>
+				plugin.constructor.name !== 'DependencyExtractionWebpackPlugin'
 		),
 	],
 };
@@ -67,25 +67,25 @@ const styles = {
 const scripts = {
 	...sharedConfig,
 	entry: {
-		admin: path.resolve( process.cwd(), 'assets', 'src', 'js', 'admin.js' ),
+		admin: path.resolve(process.cwd(), 'assets', 'src', 'js', 'admin.js'),
 	},
 	module: {
 		rules:
-			sharedConfig?.module?.rules?.filter( ( rule ) => {
+			sharedConfig?.module?.rules?.filter((rule) => {
 				// Only keep JS/TS/JSX/TSX rules for scripts config, exclude CSS/SCSS
 				return (
-					! rule.test ||
-					( ! rule.test.toString().includes( 'scss' ) &&
-						! rule.test.toString().includes( 'css' ) )
+					!rule.test ||
+					(!rule.test.toString().includes('scss') &&
+						!rule.test.toString().includes('css'))
 				);
-			} ) || [],
+			}) || [],
 	},
 	resolve: {
 		...sharedConfig.resolve,
-		extensions: [ '.tsx', '.ts', '.jsx', '.js' ],
+		extensions: ['.tsx', '.ts', '.jsx', '.js'],
 		alias: {
-			...( sharedConfig.resolve?.alias || {} ),
-			'@': path.resolve( process.cwd(), 'assets', 'src' ),
+			...(sharedConfig.resolve?.alias || {}),
+			'@': path.resolve(process.cwd(), 'assets', 'src'),
 		},
 	},
 };
