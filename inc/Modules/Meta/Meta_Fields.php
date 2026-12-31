@@ -231,7 +231,7 @@ class Meta_Fields {
 	 * @return bool True if all deletions were successful, false otherwise.
 	 */
 	public static function delete_all_post_meta( int $post_id ): bool {
-		if ( ! $post_id ) {
+		if ( $post_id <= 0 ) {
 			return false;
 		}
 
