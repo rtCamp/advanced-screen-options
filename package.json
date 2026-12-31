@@ -6,7 +6,7 @@
 		"url": "https://github.com/rtCamp/advanced-screen-options.git"
 	},
 	"engines": {
-		"node": ">=22.0.0",
+		"node": ">=22.22.2",
 		"npm": ">=10.0.0"
 	},
 	"files": [
@@ -58,8 +58,6 @@
 		},
 		"smol-toml": "^1.9.0",
 		"katex": "^0.18.2",
-		"js-yaml": "^5.4.1",
-		"css-what": "^8.1.0",
-		"domutils": "^4.1.2"
+		"js-yaml": "^5.4.1"
 	}
 }
