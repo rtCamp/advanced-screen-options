@@ -66,7 +66,7 @@ function delete_all_screen_option_post_types(): void {
 		}
 
 		foreach ( $screen_option_posts as $post_id ) {
-			if ( ! is_int( $post_id ) ) {
+			if ( ! is_int( $post_id ) || $post_id <= 0 ) {
 				continue;
 			}
 

@@ -21,7 +21,7 @@ abstract class Abstract_Post_Type implements Registrable {
 	/**
 	 * Get slug of post type.
 	 *
-	 * @return lowercase-string&non-empty-string
+	 * @return lowercase-string&non-falsy-string
 	 */
 	abstract public static function get_slug(): string;
 
